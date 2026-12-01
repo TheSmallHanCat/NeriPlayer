@@ -57,10 +57,28 @@ class StartDestinationSnapshotCacheTest {
     }
 
     @Test
+    fun `stored library tab is read back with the route`() {
+        preferences[SNAPSHOT_CACHE].edit()
+            .putString(START_DESTINATION_KEY, "library")
+            .putString(LIBRARY_TAB_KEY, "netease")
+            .commit()
+
+        assertEquals(
+            StartDestinationSnapshot(startDestination = "library", libraryTab = "netease"),
+            readCachedStartDestinationSnapshot(context)
+        )
+    }
+
+    @Test
     fun `preferences map the stored route and fall back to the default`() {
         assertEquals(
             StartDestinationSnapshot(startDestination = "settings"),
             mutablePreferencesOf(SettingsKeys.DEFAULT_START_DESTINATION to "settings")
+                .toStartDestinationSnapshot()
+        )
+        assertEquals(
+            StartDestinationSnapshot(libraryTab = "netease"),
+            mutablePreferencesOf(SettingsKeys.DEFAULT_LIBRARY_TAB to "netease")
                 .toStartDestinationSnapshot()
         )
         assertEquals(
@@ -73,15 +91,15 @@ class StartDestinationSnapshotCacheTest {
     fun `write through updates the cached snapshot`() {
         persistStartDestinationSnapshot(
             context,
-            StartDestinationSnapshot(startDestination = "library")
+            StartDestinationSnapshot(startDestination = "library", libraryTab = "netease")
         )
 
         assertEquals(
-            StartDestinationSnapshot(startDestination = "library"),
+            StartDestinationSnapshot(startDestination = "library", libraryTab = "netease"),
             readCachedStartDestinationSnapshot(context)
         )
         assertEquals(
-            mapOf(START_DESTINATION_KEY to "library"),
+            mapOf(START_DESTINATION_KEY to "library", LIBRARY_TAB_KEY to "netease"),
             preferences[SNAPSHOT_CACHE].snapshot()
         )
     }
@@ -125,5 +143,6 @@ class StartDestinationSnapshotCacheTest {
     private companion object {
         const val SNAPSHOT_CACHE = "start_destination_snapshot_cache"
         const val START_DESTINATION_KEY = "start_destination"
+        const val LIBRARY_TAB_KEY = "library_tab"
     }
 }

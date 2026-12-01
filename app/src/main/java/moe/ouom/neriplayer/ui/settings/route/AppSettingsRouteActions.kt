@@ -347,6 +347,9 @@ internal class AppHomeSettingsActions(
     val onDefaultStartDestinationChange: (String) -> Unit = { route ->
         scope.launch { repo.setDefaultStartDestination(route) }
     }
+    val onDefaultLibraryTabChange: (String) -> Unit = { tab ->
+        scope.launch { repo.setDefaultLibraryTab(tab) }
+    }
 
     private val majorVisibility = mapOf(
         HomeMajorSectionIds.CONTINUE to repo::setHomeCardContinue,

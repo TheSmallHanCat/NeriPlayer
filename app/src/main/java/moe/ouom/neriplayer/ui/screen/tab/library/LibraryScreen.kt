@@ -109,6 +109,7 @@ import moe.ouom.neriplayer.ui.util.currentWindowWidthDp
 import moe.ouom.neriplayer.R as AppR
 import moe.ouom.neriplayer.platform.subsonic.repository.ServerAlbum
 import moe.ouom.neriplayer.platform.subsonic.repository.ServerArtist
+import java.util.Locale
 
 enum class LibraryTab(val labelResId: Int) {
     LOCAL(CoreCommonR.string.library_tab_local),
@@ -227,6 +228,16 @@ internal fun libraryTabDisplayOrder(
 internal fun LibraryTab.asVisibleLibraryTab(): LibraryTab {
     return if (this == LibraryTab.NETEASEALBUM) LibraryTab.NETEASE else this
 }
+
+/** 默认标签设置使用的存储值 */
+internal val LibraryTab.storageValue: String
+    get() = name.lowercase(Locale.ROOT)
+
+/** 把默认标签设置解析成 [tabs] 中的一级标签, 未设置, 未知或当前不显示的标签回退到本地 */
+internal fun resolveDefaultLibraryTab(
+    storageValue: String?,
+    tabs: List<LibraryTab> = libraryTabDisplayOrder(isInternational = false)
+): LibraryTab = tabs.firstOrNull { it.storageValue == storageValue } ?: LibraryTab.LOCAL
 
 internal fun LibraryTab?.isRefreshable(): Boolean {
     return when (this?.asVisibleLibraryTab()) {

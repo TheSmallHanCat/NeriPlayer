@@ -596,6 +596,8 @@ internal fun SettingsScreen(
                                     onOpenDefaultStartDestination = {
                                         showDefaultStartDestinationDialog = true
                                     },
+                                    internationalEnabled = otherState.internationalizationEnabled,
+                                    onDefaultLibraryTabChange = homeActions.onDefaultLibraryTabChange,
                                     highlightTargetId = settingsHighlightTargetId,
                                     highlightPulse = settingsHighlightPulse,
                                     onHighlightFinished = onSettingsHighlightFinished

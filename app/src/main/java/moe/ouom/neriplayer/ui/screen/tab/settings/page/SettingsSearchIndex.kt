@@ -382,6 +382,7 @@ private fun personalizationCardIndex(targetId: String): Int {
 
 private val PersonalizationStartTargets = setOf(
     "setting:default_start_destination",
+    "setting:default_library_tab",
     "setting:auto_show_keyboard"
 )
 
@@ -1020,6 +1021,7 @@ private val SettingSearchAliases = mapOf(
     "mobile_data_youtube_audio_quality" to listOf("cellular youtube", "yt liuliang"),
     "mobile_data_bili_audio_quality" to listOf("cellular bili", "哔哩哔哩流量", "bzhan liuliang"),
     "default_start_destination" to listOf("start page", "home", "tab", "qidongye"),
+    "default_library_tab" to listOf("library tab", "default tab", "meitiku", "biaoqian"),
     "auto_show_keyboard" to listOf("keyboard", "input", "shurufa", "jianpan"),
     "home_card_continue" to listOf("continue", "recent", "jixu"),
     "home_card_bilibili" to listOf("bilibili", "bili", "哔哩哔哩", "B站", "音乐榜", "热门视频"),

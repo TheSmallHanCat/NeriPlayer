@@ -39,6 +39,9 @@
     <string name="settings_personalization_expand">Home, display, and personalization</string>
     <string name="settings_default_start_screen">Default Start Screen</string>
     <string name="settings_default_start_screen_desc">Current: %1$s</string>
+    <string name="settings_default_library_tab">Default Library Tab</string>
+    <string name="settings_default_library_tab_desc">The tab shown when the library is first opened after launch</string>
+    <string name="settings_default_library_tab_current">Current: %1$s</string>
     <string name="settings_auto_show_keyboard">Auto-Open Keyboard</string>
     <string name="settings_auto_show_keyboard_desc">Auto focus inputs and try to show the keyboard</string>
     <string name="settings_always_use_new_tab_style">Always Use the New Tab Style</string>

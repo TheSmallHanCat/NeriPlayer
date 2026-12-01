@@ -40,6 +40,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import moe.ouom.neriplayer.data.model.settings.navigation.DEFAULT_LIBRARY_TAB
 import moe.ouom.neriplayer.data.model.settings.navigation.DEFAULT_START_DESTINATION
 import moe.ouom.neriplayer.data.model.settings.navigation.StartDestinationSnapshot
 import moe.ouom.neriplayer.data.settings.SettingsKeys
@@ -47,6 +48,7 @@ import moe.ouom.neriplayer.data.settings.dataStore
 
 private const val START_DESTINATION_SNAPSHOT_PREFS = "start_destination_snapshot_cache"
 private const val START_DESTINATION_KEY = "start_destination"
+private const val LIBRARY_TAB_KEY = "library_tab"
 private val startDestinationSnapshotWarmupScope =
     CoroutineScope(SupervisorJob() + Dispatchers.IO)
 private val startDestinationSnapshotLock = Any()
@@ -137,15 +139,16 @@ private fun initializeStartDestinationSnapshotIfMissing(
     return synchronized(startDestinationSnapshotLock) {
         // 读取期间可能已有设置写透，补热不能覆盖更新后的选择
         readCachedStartDestinationSnapshot(prefs) ?: snapshot.also { initialSnapshot ->
-            prefs.edit { putString(START_DESTINATION_KEY, initialSnapshot.startDestination) }
+            prefs.edit { putStartDestinationSnapshot(initialSnapshot) }
         }
     }
 }
 
-/** 把 DataStore 偏好投影成启动页快照, 未设置时回退到 [DEFAULT_START_DESTINATION]. */
+/** 把 DataStore 偏好投影成启动页快照, 未设置的项回退到各自的默认值. */
 fun Preferences.toStartDestinationSnapshot(): StartDestinationSnapshot {
     return StartDestinationSnapshot(
-        startDestination = this[SettingsKeys.DEFAULT_START_DESTINATION] ?: DEFAULT_START_DESTINATION
+        startDestination = this[SettingsKeys.DEFAULT_START_DESTINATION] ?: DEFAULT_START_DESTINATION,
+        libraryTab = this[SettingsKeys.DEFAULT_LIBRARY_TAB] ?: DEFAULT_LIBRARY_TAB
     )
 }
 
@@ -159,7 +162,7 @@ fun persistStartDestinationSnapshot(
 ) {
     val prefs = context.getSharedPreferences(START_DESTINATION_SNAPSHOT_PREFS, Context.MODE_PRIVATE)
     synchronized(startDestinationSnapshotLock) {
-        prefs.edit { putString(START_DESTINATION_KEY, snapshot.startDestination) }
+        prefs.edit { putStartDestinationSnapshot(snapshot) }
     }
 }
 
@@ -185,6 +188,13 @@ private fun readCachedStartDestinationSnapshot(prefs: SharedPreferences): StartD
     }
     return StartDestinationSnapshot(
         startDestination = prefs.getString(START_DESTINATION_KEY, DEFAULT_START_DESTINATION)
-            ?: DEFAULT_START_DESTINATION
+            ?: DEFAULT_START_DESTINATION,
+        // 旧版本写入的缓存没有标签键, 此时用户也未设置过默认标签
+        libraryTab = prefs.getString(LIBRARY_TAB_KEY, DEFAULT_LIBRARY_TAB) ?: DEFAULT_LIBRARY_TAB
     )
+}
+
+private fun SharedPreferences.Editor.putStartDestinationSnapshot(snapshot: StartDestinationSnapshot) {
+    putString(START_DESTINATION_KEY, snapshot.startDestination)
+    putString(LIBRARY_TAB_KEY, snapshot.libraryTab)
 }

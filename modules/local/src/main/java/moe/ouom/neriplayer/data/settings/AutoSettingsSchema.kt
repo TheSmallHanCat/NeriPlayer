@@ -25,6 +25,7 @@ import moe.ouom.neriplayer.data.settings.lyrics.LyricSourcePreferencePolicy
 import moe.ouom.neriplayer.data.model.settings.playback.DEFAULT_MOBILE_DATA_BILI_AUDIO_QUALITY
 import moe.ouom.neriplayer.data.model.settings.playback.DEFAULT_MOBILE_DATA_NETEASE_AUDIO_QUALITY
 import moe.ouom.neriplayer.data.model.settings.playback.DEFAULT_MOBILE_DATA_YOUTUBE_AUDIO_QUALITY
+import moe.ouom.neriplayer.data.settings.navigation.PersonalizationSettingsSection
 import moe.ouom.neriplayer.data.settings.playback.DEFAULT_PLAYBACK_SERVICE_IDLE_SHUTDOWN_MINUTES
 import moe.ouom.neriplayer.data.settings.playback.PlaybackServiceIdleShutdownPreference
 import moe.ouom.neriplayer.data.settings.playback.PlaybackSettingsSection
@@ -471,23 +472,11 @@ object AutoSettingsSchema {
     @AutoSettingsSection(
         order = 40
     )
-    object personalization {
+    object personalization : PersonalizationSettingsSection() {
         val metadata = autoSettingsSection(
             titleRes = CoreCommonR.string.settings_personalization,
             descriptionRes = CoreCommonR.string.settings_personalization_expand,
             icon = AutoSettingIcon.Tune
-        )
-
-        @AutoSetting(
-            key = "default_start_destination",
-            type = SettingValueType.String,
-            defaultString = "home",
-            order = 10,
-            ui = SettingUiType.Custom
-        )
-        val defaultStartDestination = autoSetting(
-            titleRes = CoreCommonR.string.settings_default_start_screen,
-            descriptionRes = CoreCommonR.string.settings_default_start_screen_desc
         )
 
         @AutoSetting(

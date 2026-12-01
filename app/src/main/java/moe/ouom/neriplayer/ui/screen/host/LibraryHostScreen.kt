@@ -68,6 +68,8 @@ import moe.ouom.neriplayer.ui.screen.playlist.NeteasePlaylistDetailScreen
 import moe.ouom.neriplayer.ui.screen.playlist.BiliPlaylistDetailScreen
 import moe.ouom.neriplayer.ui.screen.playlist.YouTubeMusicPlaylistDetailScreen
 import moe.ouom.neriplayer.ui.screen.tab.library.LibraryTab
+import moe.ouom.neriplayer.ui.screen.tab.library.resolveDefaultLibraryTab
+import moe.ouom.neriplayer.data.settings.navigation.readStartDestinationSnapshotOrNull
 import moe.ouom.neriplayer.ui.screen.tab.library.LibraryScreen
 import moe.ouom.neriplayer.data.model.NeteaseArtistSummary
 import moe.ouom.neriplayer.data.model.BiliUploaderSummary
@@ -325,10 +327,12 @@ internal fun LibraryHostScreen(
     var pendingListRestoreOffset by rememberSaveable { mutableIntStateOf(0) }
     var pendingTopAppBarHeightOffset by rememberSaveable { mutableFloatStateOf(Float.NaN) }
     var pendingTopAppBarContentOffset by rememberSaveable { mutableFloatStateOf(Float.NaN) }
-    // 保存当前选中的标签页类型，避免国际化切换后索引错位
-    var selectedTab by rememberSaveable { mutableStateOf(LibraryTab.LOCAL) }
-    val libraryStateHolder = rememberSaveableStateHolder()
     val context = LocalContext.current
+    // 保存当前选中的标签页类型，避免国际化切换后索引错位；首次创建时落在设置的默认标签
+    var selectedTab by rememberSaveable {
+        mutableStateOf(resolveDefaultLibraryTab(readStartDestinationSnapshotOrNull(context)?.libraryTab))
+    }
+    val libraryStateHolder = rememberSaveableStateHolder()
 
     fun openLibrarySelectedItem(item: LibrarySelectedItem) {
         selected = item

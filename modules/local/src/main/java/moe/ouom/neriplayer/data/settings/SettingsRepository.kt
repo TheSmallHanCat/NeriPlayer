@@ -1393,6 +1393,13 @@ class SettingsRepository(private val context: Context) {
         }
     }
 
+    /** 媒体库默认标签与启动页共用启动缓存，写入方式保持一致 */
+    suspend fun setDefaultLibraryTab(tab: String) {
+        synchronizeStartDestinationSnapshot(context) {
+            autoSettingsRepository.setDefaultLibraryTab(tab)
+        }
+    }
+
     suspend fun setAutoShowKeyboard(enabled: Boolean) {
         autoSettingsRepository.setAutoShowKeyboard(enabled)
     }

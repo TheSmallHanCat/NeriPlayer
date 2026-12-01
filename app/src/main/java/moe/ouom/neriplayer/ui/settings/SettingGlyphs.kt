@@ -52,6 +52,7 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.LiveTv
@@ -178,6 +179,7 @@ internal fun settingGlyphFor(key: String): SettingGlyph? = when (key) {
     "mobile_data_high_risk_prompt_enabled" -> g(Icons.Rounded.Warning, Orange)
     // home & startup
     "default_start_destination" -> g(Icons.Rounded.RocketLaunch, Blue)
+    "default_library_tab" -> g(Icons.Rounded.LibraryMusic, Violet)
     "auto_show_keyboard" -> g(Icons.Rounded.Keyboard, Graphite)
     "home_card_continue" -> g(Icons.Rounded.PlayCircle, Red)
     "home_card_trending" -> g(Icons.Rounded.Whatshot, Orange)

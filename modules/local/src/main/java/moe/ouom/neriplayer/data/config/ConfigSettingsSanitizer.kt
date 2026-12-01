@@ -11,6 +11,8 @@ import moe.ouom.neriplayer.core.download.policy.settings.normalizeDownloadFileNa
 import moe.ouom.neriplayer.core.download.storage.reference.ManagedDownloadReferenceIo
 import moe.ouom.neriplayer.core.download.policy.settings.normalizeDownloadParallelism
 import moe.ouom.neriplayer.data.model.playback.DEFAULT_EQUALIZER_BAND_LEVEL_RANGE_MB
+import moe.ouom.neriplayer.data.model.settings.navigation.DEFAULT_LIBRARY_TAB
+import moe.ouom.neriplayer.data.model.settings.navigation.LIBRARY_TAB_CHOICES
 import moe.ouom.neriplayer.data.model.playback.PlaybackEqualizerPresetId
 import moe.ouom.neriplayer.data.model.playback.effects.AudioEffectsSettingsCodec
 import moe.ouom.neriplayer.data.model.playback.PlaybackEqualizerPresets
@@ -217,6 +219,9 @@ internal class ConfigSettingsSanitizer(private val context: Context) {
         }
         sanitizeStringValue(strings, SettingsKeys.DEFAULT_START_DESTINATION.name, onAdjusted) {
             normalizeChoice(it, DEFAULT_START_DESTINATION_ROUTES, DEFAULT_START_DESTINATION_ROUTE)
+        }
+        sanitizeStringValue(strings, SettingsKeys.DEFAULT_LIBRARY_TAB.name, onAdjusted) {
+            normalizeChoice(it, LIBRARY_TAB_CHOICES, DEFAULT_LIBRARY_TAB)
         }
     }
 

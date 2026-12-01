@@ -266,6 +266,18 @@ class ConfigSettingsSanitizerImportTest {
     }
 
     @Test
+    fun `default library tab is limited to the selectable tabs`() {
+        fun sanitizedTab(value: String): String? = sanitizer.sanitize(
+            TypedPreferenceSnapshot(strings = mapOf(SettingsKeys.DEFAULT_LIBRARY_TAB.name to value)),
+            mutableListOf()
+        ).strings[SettingsKeys.DEFAULT_LIBRARY_TAB.name]
+
+        assertEquals("netease", sanitizedTab(" NetEase "))
+        assertEquals("my_music", sanitizedTab("my_music"))
+        assertEquals("local", sanitizedTab("qqmusic"))
+    }
+
+    @Test
     fun `string choices are normalized and unusable values are dropped`() {
         val warnings = mutableListOf<String>()
 

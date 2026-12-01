@@ -91,6 +91,8 @@ internal fun SettingsPersonalizationStartCard(
     scope: CoroutineScope,
     defaultStartDestinationLabel: String,
     onOpenDefaultStartDestination: () -> Unit,
+    internationalEnabled: Boolean,
+    onDefaultLibraryTabChange: (String) -> Unit,
     highlightTargetId: String?,
     highlightPulse: Int,
     onHighlightFinished: (() -> Unit)?
@@ -123,6 +125,15 @@ internal fun SettingsPersonalizationStartCard(
             highlightPulse = highlightPulse,
             onHighlightFinished = onHighlightFinished,
             onClick = onOpenDefaultStartDestination
+        )
+
+        SettingsDefaultLibraryTabItem(
+            autoSettingsRepository = autoSettingsRepository,
+            internationalEnabled = internationalEnabled,
+            onTabChange = onDefaultLibraryTabChange,
+            highlightTargetId = highlightTargetId,
+            highlightPulse = highlightPulse,
+            onHighlightFinished = onHighlightFinished
         )
 
         PersonalizationSwitchItem(
