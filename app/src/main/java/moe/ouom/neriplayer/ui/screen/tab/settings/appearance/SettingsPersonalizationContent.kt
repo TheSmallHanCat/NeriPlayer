@@ -402,6 +402,8 @@ internal fun SettingsPersonalizationPlaybackInfoCard(
         .nowPlayingProgressShowAudioCodecFlow.collectAsState(initial = true)
     val nowPlayingProgressShowAudioSpec by autoSettingsRepository
         .nowPlayingProgressShowAudioSpecFlow.collectAsState(initial = true)
+    val nowPlayingCommentEntryEnabled by autoSettingsRepository
+        .nowPlayingCommentEntryEnabledFlow.collectAsState(initial = true)
     PersonalizationCardContainer {
         MiuixSettingsSectionIntro(
             title = stringResource(CoreCommonR.string.settings_personalization_playback_info_section),
@@ -490,6 +492,18 @@ internal fun SettingsPersonalizationPlaybackInfoCard(
             checked = nowPlayingProgressShowAudioSpec,
             onCheckedChange = { enabled ->
                 scope.launch { autoSettingsRepository.setNowPlayingProgressShowAudioSpec(enabled) }
+            },
+            enabled = true,
+            supportingContent = null,
+            highlightTargetId = highlightTargetId,
+            highlightPulse = highlightPulse,
+            onHighlightFinished = onHighlightFinished
+        )
+        PersonalizationSwitchItem(
+            setting = AutoSettingsMetadata.requireSetting(AutoSettingsKeys.NOW_PLAYING_COMMENT_ENTRY_ENABLED),
+            checked = nowPlayingCommentEntryEnabled,
+            onCheckedChange = { enabled ->
+                scope.launch { autoSettingsRepository.setNowPlayingCommentEntryEnabled(enabled) }
             },
             enabled = true,
             supportingContent = null,

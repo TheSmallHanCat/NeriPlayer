@@ -222,6 +222,9 @@ class SettingsRepository(private val context: Context) {
     val nowPlayingSongTitleMarqueeEnabledFlow: Flow<Boolean> =
         autoSettingsRepository.nowPlayingSongTitleMarqueeEnabledFlow
 
+    val nowPlayingCommentEntryEnabledFlow: Flow<Boolean> =
+        autoSettingsRepository.nowPlayingCommentEntryEnabledFlow
+
     val nowPlayingProgressShowQualitySwitchFlow: Flow<Boolean> =
         autoSettingsRepository.nowPlayingProgressShowQualitySwitchFlow
 

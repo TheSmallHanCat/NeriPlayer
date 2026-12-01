@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Cable
 import androidx.compose.material.icons.rounded.CallToAction
+import androidx.compose.material.icons.rounded.ChatBubble
 import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.CloudSync
@@ -194,6 +195,7 @@ internal fun settingGlyphFor(key: String): SettingGlyph? = when (key) {
     "nowplaying_progress_show_quality_switch" -> g(Icons.Rounded.HighQuality, Orange)
     "nowplaying_progress_show_audio_codec" -> g(Icons.Rounded.AudioFile, Teal)
     "nowplaying_progress_show_audio_spec" -> g(Icons.Rounded.Equalizer, Pink)
+    "nowplaying_comment_entry_enabled" -> g(Icons.Rounded.ChatBubble, Teal)
     "nowplaying_control_placement" -> g(Icons.Rounded.SpaceDashboard, Blue)
     "nowplaying_control_size" -> g(Icons.Rounded.ZoomOutMap, Blue)
     // lyrics

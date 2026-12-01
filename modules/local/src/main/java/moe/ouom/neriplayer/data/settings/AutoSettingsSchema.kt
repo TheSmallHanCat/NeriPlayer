@@ -3,6 +3,7 @@ package moe.ouom.neriplayer.data.settings
 import moe.ouom.neriplayer.data.settings.appearance.AdvancedBlurQualityPreference
 import moe.ouom.neriplayer.data.settings.appearance.DEFAULT_ADVANCED_BLUR_QUALITY
 import moe.ouom.neriplayer.data.settings.appearance.DEFAULT_ENHANCED_ADVANCED_BLUR_RADIUS_DP
+import moe.ouom.neriplayer.data.settings.appearance.DisplaySettingsSection
 import moe.ouom.neriplayer.data.settings.appearance.EnhancedAdvancedBlurPreference
 import moe.ouom.neriplayer.data.settings.appearance.ThemeDefaults
 import moe.ouom.neriplayer.data.settings.appearance.UiDensityScalePreference
@@ -672,7 +673,7 @@ object AutoSettingsSchema {
     @AutoSettingsSection(
         order = 50
     )
-    object display {
+    object display : DisplaySettingsSection() {
         val metadata = autoSettingsSection(
             titleRes = CoreCommonR.string.settings_display,
             descriptionRes = CoreCommonR.string.settings_display_desc,

@@ -400,7 +400,8 @@ private val PersonalizationPlaybackInfoTargets = setOf(
     "setting:nowplaying_cover_lyrics_enabled",
     "setting:nowplaying_progress_show_quality_switch",
     "setting:nowplaying_progress_show_audio_codec",
-    "setting:nowplaying_progress_show_audio_spec"
+    "setting:nowplaying_progress_show_audio_spec",
+    "setting:nowplaying_comment_entry_enabled"
 )
 
 private val PersonalizationPlaybackControlTargets = setOf(
@@ -1125,6 +1126,7 @@ private val SettingSearchAliases = mapOf(
     "nowplaying_progress_show_quality_switch" to listOf("quality switch", "progress", "jindutiao"),
     "nowplaying_progress_show_audio_codec" to listOf("codec", "aac", "flac", "bianma"),
     "nowplaying_progress_show_audio_spec" to listOf("sample rate", "bit depth", "guige"),
+    "nowplaying_comment_entry_enabled" to listOf("comments", "comment button", "pinglun", "评论"),
     "lyric_font_scale" to listOf("font", "size", "geci daxiao", "ziti"),
     "nowplaying_cover_lyric_font_scale" to listOf("cover lyric font", "font", "size", "fengmian geci"),
     "nowplaying_cover_translation_font_scale" to listOf("cover translation font", "translation", "fanyi"),

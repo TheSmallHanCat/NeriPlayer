@@ -565,6 +565,9 @@ fun NowPlayingScreen(
     val nowPlayingSongTitleMarqueeEnabled by settingsRepo
         .nowPlayingSongTitleMarqueeEnabledFlow
         .collectAsStateWithLifecycle(initialValue = true)
+    val nowPlayingCommentEntryEnabled by settingsRepo
+        .nowPlayingCommentEntryEnabledFlow
+        .collectAsStateWithLifecycle(initialValue = true)
     val uiDensityScale by settingsRepo
         .uiDensityScaleFlow
         .collectAsStateWithLifecycle(initialValue = 1.0f)
@@ -1437,7 +1440,8 @@ fun NowPlayingScreen(
                                 )
                             }
 
-                            val coverCommentAvailable = commentSource != null
+                            // 评论入口可在设置中关闭
+                            val coverCommentAvailable = nowPlayingCommentEntryEnabled && commentSource != null
                             val coverLyricsAvailable = lyrics.isNotEmpty()
                             val onFavoriteCover: () -> Unit = {
                                 val song = currentSong
