@@ -24,6 +24,7 @@ import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingWideLyricViewpo
 import moe.ouom.neriplayer.ui.screen.nowplaying.isNowPlayingPhoneLandscape
 import moe.ouom.neriplayer.ui.screen.nowplaying.isNowPlayingTabletPortrait
 import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingTabletPortraitLayoutSpec
+import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingWideCoverPreferredSize
 import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingControlBaseSizes
 import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingLyricFontPage
 import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingPageControlSize
@@ -240,6 +241,21 @@ class NowPlayingAdaptiveLayoutTest {
         assertEquals(320.dp, resolveNowPlayingAdaptiveCoverSize(320.dp, 600.dp, 420.dp))
         assertEquals(420.dp, resolveNowPlayingAdaptiveCoverSize(600.dp, 600.dp, 420.dp))
         assertEquals(0.dp, resolveNowPlayingAdaptiveCoverSize(320.dp, 0.dp, 420.dp))
+    }
+
+    @Test
+    fun `tablet landscape cover shrinks outside immersive mode while phone landscape keeps its slot`() {
+        // 槽位尺寸取自 1280x800 平板与 840x360 手机横屏左栏的封面区域
+        fun tabletCover(immersiveMode: Boolean) = resolveNowPlayingAdaptiveCoverSize(
+            440.dp, 456.dp, resolveNowPlayingWideCoverPreferredSize(immersiveMode, phoneLandscape = false)
+        )
+        fun phoneCover(immersiveMode: Boolean) = resolveNowPlayingAdaptiveCoverSize(
+            336.dp, 230.dp, resolveNowPlayingWideCoverPreferredSize(immersiveMode, phoneLandscape = true)
+        )
+        assertEquals(420.dp, tabletCover(immersiveMode = true))
+        assertEquals(336.dp, tabletCover(immersiveMode = false))
+        assertEquals(230.dp, phoneCover(immersiveMode = true))
+        assertEquals(230.dp, phoneCover(immersiveMode = false))
     }
 
     @Test

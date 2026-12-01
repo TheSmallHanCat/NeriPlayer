@@ -35,6 +35,7 @@ import moe.ouom.neriplayer.ui.screen.nowplaying.NowPlayingWideLayout
 import moe.ouom.neriplayer.ui.screen.nowplaying.NowPlayingTabletPortraitLayout
 import moe.ouom.neriplayer.ui.screen.nowplaying.isNowPlayingPhoneLandscape
 import moe.ouom.neriplayer.ui.screen.nowplaying.isNowPlayingTabletPortrait
+import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingWideCoverPreferredSize
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.resolveNowPlayingAdaptiveCoverSize
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.resolveNowPlayingPhoneTopActionButtonSize
 import org.junit.Assert.assertEquals
@@ -119,7 +120,7 @@ class NowPlayingAdaptiveLayoutTest {
 
     @Test
     fun tablet1280x800_keepsCoverAndControlsInsideThePlayerPane() {
-        renderLayout(1280.dp, 800.dp, NowPlayingControlPlacement.LOWER)
+        renderLayout(1280.dp, 800.dp, NowPlayingControlPlacement.LOWER, immersiveMode = true)
 
         val frame = bounds("viewport")
         val player = bounds("nowPlayingPlayerPane")
@@ -131,6 +132,15 @@ class NowPlayingAdaptiveLayoutTest {
         assertTrue(bounds("cover").top >= bounds("topBar").bottom + logicalPixels(8.dp) - 1f)
         assertTrue("封面应更突出: ${bounds("cover")}", bounds("cover").width >= logicalPixels(400.dp) - 1f)
         assertSquareCover()
+    }
+
+    @Test
+    fun tablet1280x800_standardModeUsesTheSmallerCoverLimit() {
+        renderLayout(1280.dp, 800.dp, NowPlayingControlPlacement.LOWER)
+
+        assertExpandedTabletOrder()
+        assertTabletCoverInsets(0.88f)
+        assertEquals(logicalPixels(336.dp), bounds("cover").width, 1f)
     }
 
     @Test
@@ -304,7 +314,8 @@ class NowPlayingAdaptiveLayoutTest {
         background: Color = Color.Transparent,
         fontScale: Float = 1f,
         useRealIdentity: Boolean = false,
-        lyricsVisible: Boolean = true
+        lyricsVisible: Boolean = true,
+        immersiveMode: Boolean = false
     ) {
         logicalViewportWidth = width.value
         phoneLandscapeFixture = isNowPlayingPhoneLandscape(width > height, smallestScreenWidthDp)
@@ -356,7 +367,10 @@ class NowPlayingAdaptiveLayoutTest {
                                 topBar = { LayoutSlot("topBar", 56.dp) },
                                 cover = { modifier ->
                                     BoxWithConstraints(modifier) {
-                                        val coverSize = resolveNowPlayingAdaptiveCoverSize(maxWidth, maxHeight, 420.dp)
+                                        val coverSize = resolveNowPlayingAdaptiveCoverSize(
+                                            maxWidth, maxHeight,
+                                            resolveNowPlayingWideCoverPreferredSize(immersiveMode, phoneLandscapeFixture)
+                                        )
                                         Box(Modifier.align(Alignment.Center).size(coverSize).testTag("cover"))
                                     }
                                 },

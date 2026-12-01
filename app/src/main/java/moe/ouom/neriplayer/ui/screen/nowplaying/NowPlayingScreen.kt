@@ -1715,7 +1715,12 @@ fun NowPlayingScreen(
                                         controlsAtBottom = nowPlayingControlsAtBottom,
                                         progressAtBottom = nowPlayingProgressAtBottom,
                                         topBar = if (phoneLandscape) coverBackBar else coverTopBar,
-                                        cover = { modifier -> coverPanel(modifier, 420.dp) },
+                                        cover = { modifier ->
+                                            coverPanel(
+                                                modifier,
+                                                resolveNowPlayingWideCoverPreferredSize(immersiveMode, phoneLandscape)
+                                            )
+                                        },
                                         identity = trackIdentity,
                                         progress = nowPlayingProgressSection,
                                         controls = mainPlaybackControls,

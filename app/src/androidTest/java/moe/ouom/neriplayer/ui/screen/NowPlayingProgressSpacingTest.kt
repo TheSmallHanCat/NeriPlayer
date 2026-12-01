@@ -39,6 +39,7 @@ import moe.ouom.neriplayer.data.model.playback.PlaybackAudioSource
 import moe.ouom.neriplayer.ui.screen.nowplaying.NowPlayingProgressSection
 import moe.ouom.neriplayer.ui.screen.nowplaying.NowPlayingTabletPortraitLayout
 import moe.ouom.neriplayer.ui.screen.nowplaying.NowPlayingWideLayout
+import moe.ouom.neriplayer.ui.screen.nowplaying.resolveNowPlayingWideCoverPreferredSize
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.resolveNowPlayingAdaptiveCoverSize
 import moe.ouom.neriplayer.ui.screen.nowplaying.isNowPlayingPhoneLandscape
 import moe.ouom.neriplayer.ui.screen.nowplaying.buildNowPlayingProgressInfoPresentation
@@ -334,7 +335,11 @@ class NowPlayingProgressSpacingTest {
                                     topBar = { ProgressSpacingSlot("topBar", 56.dp) },
                                     cover = { modifier ->
                                         BoxWithConstraints(modifier) {
-                                            val size = resolveNowPlayingAdaptiveCoverSize(maxWidth, maxHeight, 420.dp)
+                                            // 按沉浸模式的最大封面校验间距, 确认封面槽位留足空间
+                                            val size = resolveNowPlayingAdaptiveCoverSize(
+                                                maxWidth, maxHeight,
+                                                resolveNowPlayingWideCoverPreferredSize(immersiveMode = true, phoneLandscape)
+                                            )
                                             Box(Modifier.align(Alignment.Center).size(size).testTag("cover"))
                                         }
                                     },
