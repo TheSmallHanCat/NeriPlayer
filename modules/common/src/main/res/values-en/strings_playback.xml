@@ -75,6 +75,8 @@
     <string name="sleep_timer_countdown_finish_current">After countdown, finish current song</string>
     <string name="sleep_timer_other_modes">Other Modes</string>
     <string name="sleep_timer_close">Close</string>
+    <string name="sleep_timer_decrease_minute">Decrease by 1 minute</string>
+    <string name="sleep_timer_increase_minute">Increase by 1 minute</string>
     <string name="playback_login_required">Sign-in is required before this track can be played.</string>
     <string name="nowplaying_no_playback">No Playback</string>
     <string name="notification_timer_remaining">⏱ Stops in %1$s</string>

@@ -46,6 +46,19 @@ import moe.ouom.neriplayer.common.R as CoreCommonR
 import moe.ouom.neriplayer.ui.theme.NeriDesign
 import moe.ouom.neriplayer.R as AppR
 import moe.ouom.neriplayer.ui.theme.neriOutlinedButtonBorder
+import kotlin.math.roundToInt
+
+private const val SLEEP_TIMER_MIN_MINUTES = 1f
+private const val SLEEP_TIMER_MAX_MINUTES = 120f
+private const val SLEEP_TIMER_SLIDER_STEP_MINUTES = 5f
+
+/** 滑块拖动时吸附到最近的 5 分钟 */
+internal fun snapSleepTimerMinutes(value: Float): Float =
+    (value / SLEEP_TIMER_SLIDER_STEP_MINUTES).roundToInt() * SLEEP_TIMER_SLIDER_STEP_MINUTES
+
+/** 按分钟微调倒计时, 结果限制在 [SLEEP_TIMER_MIN_MINUTES, SLEEP_TIMER_MAX_MINUTES] 内 */
+internal fun adjustSleepTimerMinutes(current: Float, deltaMinutes: Int): Float =
+    (current.toInt() + deltaMinutes).toFloat().coerceIn(SLEEP_TIMER_MIN_MINUTES, SLEEP_TIMER_MAX_MINUTES)
 
 @Composable
 fun SleepTimerDialog(
@@ -129,21 +142,46 @@ fun SleepTimerDialog(
                     color = if (NeriDesign.isClean) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary
                 )
 
-                Text(
-                            text = pluralStringResource(
-                                AppR.plurals.sleep_timer_minutes,
-                                sliderValue.toInt(),
-                                sliderValue.toInt()
-                            ),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                )
+                // 滑块按 5 分钟吸附, 两侧按钮按 1 分钟微调
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = { sliderValue = adjustSleepTimerMinutes(sliderValue, -1) },
+                        enabled = sliderValue > SLEEP_TIMER_MIN_MINUTES
+                    ) {
+                        Icon(
+                            Icons.Default.Remove,
+                            contentDescription = stringResource(CoreCommonR.string.sleep_timer_decrease_minute)
+                        )
+                    }
+                    Text(
+                        text = pluralStringResource(
+                            AppR.plurals.sleep_timer_minutes,
+                            sliderValue.toInt(),
+                            sliderValue.toInt()
+                        ),
+                        style = MaterialTheme.typography.headlineSmall,
+                        modifier = Modifier.padding(horizontal = 8.dp)
+                    )
+                    IconButton(
+                        onClick = { sliderValue = adjustSleepTimerMinutes(sliderValue, 1) },
+                        enabled = sliderValue < SLEEP_TIMER_MAX_MINUTES
+                    ) {
+                        Icon(
+                            Icons.Default.Add,
+                            contentDescription = stringResource(CoreCommonR.string.sleep_timer_increase_minute)
+                        )
+                    }
+                }
 
+                // 滑块不设刻度: 带刻度时滑块会把微调后的值就近显示到刻度上, 与上方分钟数不一致
                 Slider(
                     value = sliderValue,
-                    onValueChange = { sliderValue = (it / 5f).toInt() * 5f },
-                    valueRange = 5f..120f,
-                    steps = 22,
+                    onValueChange = { sliderValue = snapSleepTimerMinutes(it) },
+                    valueRange = SLEEP_TIMER_SLIDER_STEP_MINUTES..SLEEP_TIMER_MAX_MINUTES,
                     modifier = Modifier.fillMaxWidth()
                 )
 

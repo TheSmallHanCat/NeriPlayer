@@ -75,6 +75,8 @@
     <string name="sleep_timer_countdown_finish_current">倒计时结束后播放完当前歌曲</string>
     <string name="sleep_timer_other_modes">其他模式</string>
     <string name="sleep_timer_close">关闭</string>
+    <string name="sleep_timer_decrease_minute">减少 1 分钟</string>
+    <string name="sleep_timer_increase_minute">增加 1 分钟</string>
     <string name="playback_login_required">需要登录后才能播放该歌曲</string>
     <string name="nowplaying_no_playback">暂无播放</string>
     <string name="notification_timer_remaining">⏱ %1$s 后停止</string>
