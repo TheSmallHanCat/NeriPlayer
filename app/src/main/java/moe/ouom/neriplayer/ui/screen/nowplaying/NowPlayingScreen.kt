@@ -184,6 +184,7 @@ import moe.ouom.neriplayer.ui.screen.nowplaying.cover.NowPlayingCoverToolbarStat
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.NowPlayingCoverTopBar
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.NowPlayingCoverBackButton
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.NowPlayingCoverTopActions
+import moe.ouom.neriplayer.ui.screen.nowplaying.cover.isNowPlayingCommentEntryAvailable
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.resolveNowPlayingPhoneTopActionButtonSize
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.resolveNowPlayingLyricsToolbarAction
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.NowPlayingEmbeddedLyricStyle
@@ -1440,8 +1441,9 @@ fun NowPlayingScreen(
                                 )
                             }
 
-                            // 评论入口可在设置中关闭
-                            val coverCommentAvailable = nowPlayingCommentEntryEnabled && commentSource != null
+                            val coverCommentAvailable = isNowPlayingCommentEntryAvailable(
+                                nowPlayingCommentEntryEnabled, commentSource != null
+                            )
                             val coverLyricsAvailable = lyrics.isNotEmpty()
                             val onFavoriteCover: () -> Unit = {
                                 val song = currentSong

@@ -9,6 +9,7 @@ import moe.ouom.neriplayer.data.model.settings.lyrics.LyricFontScales
 import moe.ouom.neriplayer.data.model.settings.playback.PlaybackControlLayoutPreferences
 import moe.ouom.neriplayer.data.model.settings.playback.PlaybackControlSize
 import moe.ouom.neriplayer.data.model.settings.playback.NowPlayingControlPlacement
+import moe.ouom.neriplayer.ui.screen.nowplaying.cover.isNowPlayingCommentEntryAvailable
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.nowPlayingBackIcon
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.resolveNowPlayingAdaptiveCoverSize
 import moe.ouom.neriplayer.ui.screen.nowplaying.cover.resolveNowPlayingTopBarButtonSize
@@ -258,6 +259,13 @@ class NowPlayingAdaptiveLayoutTest {
         assertEquals(40.dp, resolveNowPlayingTopBarButtonSize(160.dp, 58.dp, commentAvailable = true))
         assertEquals(48.dp, resolveNowPlayingTopBarButtonSize(160.dp, 48.dp, commentAvailable = false))
         assertEquals(58.dp, resolveNowPlayingTopBarButtonSize(340.dp, 58.dp, commentAvailable = true))
+    }
+
+    @Test
+    fun `comment entry needs both the setting and a comment source`() {
+        assertTrue(isNowPlayingCommentEntryAvailable(entryEnabled = true, hasCommentSource = true))
+        assertFalse(isNowPlayingCommentEntryAvailable(entryEnabled = false, hasCommentSource = true))
+        assertFalse(isNowPlayingCommentEntryAvailable(entryEnabled = true, hasCommentSource = false))
     }
 
     @Test

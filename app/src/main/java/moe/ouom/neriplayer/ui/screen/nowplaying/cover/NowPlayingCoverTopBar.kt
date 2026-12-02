@@ -59,6 +59,10 @@ internal fun nowPlayingFavoritePresentation(
     )
 }
 
+/** 设置里关闭评论入口, 或当前歌曲没有评论来源时, 顶栏不放评论按钮 */
+internal fun isNowPlayingCommentEntryAvailable(entryEnabled: Boolean, hasCommentSource: Boolean): Boolean =
+    entryEnabled && hasCommentSource
+
 internal fun resolveNowPlayingTopBarButtonSize(
     availableWidth: Dp,
     preferredSize: Dp,
